@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網頁企劃四步驟指南</title>
+    <!-- 使用 Tailwind CSS CDN 來快速建立響應式介面 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 載入 Inter 字體以確保文字樣式一致 */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* 自訂連結和按鈕的樣式 */
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #f59e0b; /* 更改按鈕顏色為暖橘色 */
+            color: white;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            transition-property: background-color;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .btn:hover {
+            background-color: #d97706; /* 更改按鈕hover顏色為更深的橘色 */
+        }
+    </style>
+</head>
+<body class="bg-orange-50 flex flex-col items-center min-h-screen"> <!-- 更改背景色為淺橘色 -->
+
+    <!-- 導覽列 -->
+    <nav class="w-full bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">網頁企劃</h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主內容區塊 -->
+    <main id="content-container" class="flex-grow max-w-4xl mx-auto p-8 flex flex-col justify-center items-center w-full">
+        <!-- 內容將由 JavaScript 動態插入 -->
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="w-full bg-stone-800 text-white text-center p-6 mt-auto"> <!-- 更改頁尾背景為深棕色 -->
+        <p>&copy; 2025 網頁企劃指南。由 Masky Wang 製作。保留所有權利。</p>
+    </footer>
+
+    <script>
+        const contentContainer = document.getElementById('content-container');
+
+        // 儲存每個步驟的詳細內容
+        const steps = {
+            'step1': {
+                title: '第一步：決定網頁的「目的」',
+                content: `
+                    <p class="text-gray-700 leading-relaxed mb-4">首先，請思考這個網頁要做什麼？它的核心目的為何？「為什麼要做這個網站？」這一步是整個企劃的根基，就像蓋房子前必須確定用途一樣。</p>
+                    
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">為什麼明確的目的很重要？</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">一個明確的目標能幫助您在後續的設計、內容和功能決策中保持一致。避免因為缺乏方向而導致網站雜亂無章。</p>
+                    
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">如何定義你的目的？</h4>
+                    <p class="text-gray-700 leading-relaxed">你可以問自己以下幾個問題：</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                        <li><strong class="text-gray-800">目標受眾是誰？</strong> (例如：學生、家庭主婦、專業人士)</li>
+                        <li><strong class="text-gray-800">你希望使用者在網站上完成什麼？</strong> (例如：購買商品、閱讀文章、留下聯絡資訊)</li>
+                        <li><strong class="text-gray-800">這個網站的主要價值是什麼？</strong> (例如：提供獨家資訊、販售獨特產品)</li>
+                    </ul>
+
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">教學範例：</h4>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 1：線上手工藝品商店</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 販售自製手工藝品，並建立個人品牌。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 喜歡獨特、手作商品的消費者，年齡層為 25-45 歲。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 商品展示、購物車、線上付款、會員註冊。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 2：個人旅遊部落格</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 分享旅遊心得、美食推薦，吸引讀者並建立個人影響力。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 喜歡自助旅行、尋找新景點的旅遊愛好者。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 文章列表、文章搜尋、留言功能、訂閱電子報。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 3：專業作品集</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 介紹個人技能與過往作品，尋找潛在合作機會。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 潛在客戶、雇主、同行。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 簡介、作品展示（圖片或影片）、聯絡表單、履歷下載。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 4：個人動態日誌</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 分享生活點滴、心情想法、個人作品等，建立個人品牌與粉絲社群。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 關心創作者生活、對特定主題（如攝影、寫作、繪畫）有興趣的讀者。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 文章發布、標籤分類、留言功能、訂閱通知。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 5：多功能通知單</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 快速發布重要公告、活動資訊或政策更新，確保資訊能有效傳達給目標群體。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 學校師生、公司員工、社區居民等。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 公告發布、檔案下載（如活動報名表）、重要日期提醒、留言區。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 6：線上課程平台</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 提供線上教學課程，分享特定領域的知識與技能。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 希望自主學習、增進技能或尋找專業培訓的學生及社會人士。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 課程列表、影片播放、測驗、討論區、購買與報名系統。</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <h5 class="font-semibold text-gray-900">範例 7：工作流程編排平台</h5>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目的：</strong> 自動化和管理複雜的業務流程或任務，例如資料處理、報告生成、軟體部署等。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>目標受眾：</strong> 企業IT部門、開發者、專案經理、需要處理重複性任務的工作者。</p>
+                            <p class="text-sm text-gray-700 mt-1"><strong>主要功能：</strong> 視覺化流程建構、任務排程、狀態監控、通知與警報系統。</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-500 mt-4">這個步驟是為了讓您心中有個明確的藍圖，而不是天馬行空地亂想。</p>
+                `
+            },
+            'step2': {
+                title: '第二步：畫出網頁的「地圖」',
+                content: `
+                    <p class="text-gray-700 leading-relaxed mb-4">想像你要去一個從沒去過的地方，是不是會先打開地圖？畫網頁地圖就是這個意思。</p>
+                    <p class="text-gray-700 leading-relaxed mb-4">這一步很簡單，你只需要拿出紙筆，畫出你的網頁長什麼樣子，不用畫得很漂亮，只要讓你自己看得懂就好。</p>
+
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">畫出首頁的樣子：</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">「你希望使用者一打開網頁，最先看到什麼？」</p>
+                    <p class="text-gray-700 leading-relaxed">你可以畫出幾個簡單的方框，代表不同的「區塊」：</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                        <li><strong class="text-gray-800">最上面的方框：</strong>通常放網站名稱和選單按鈕（例如：首頁、關於我、聯絡我）。</li>
+                        <li><strong class="text-gray-800">中間大大的方框：</strong>放一張大圖或一段最吸引人的標語，告訴大家你是誰。</li>
+                        <li><strong class="text-gray-800">底下的方框們：</strong>可以放你的作品、文章、商品介紹等。</li>
+                        <li><strong class="text-gray-800">最下面的方框：</strong>放一些聯絡資訊或版權聲明。</li>
+                    </ul>
+
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">想想使用者會怎麼走：</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">除了畫出每一頁長什麼樣子，你還要想像使用者在你的網站裡會怎麼「移動」。</p>
+                    <p class="text-gray-700 leading-relaxed">你可以畫出箭頭，把不同的頁面串起來，就像在畫地圖一樣：</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                        <li>從「首頁」點「作品集」按鈕，會**連到**「作品集頁面」。</li>
+                        <li>從「作品集頁面」點某個作品，會**連到**「作品介紹頁」。</li>
+                        <li>從「作品介紹頁」點「聯絡我」按鈕，會**連到**「聯絡表單」。</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">簡單來說，這一步就是先用最粗略的草圖，把你的網頁「長相」和「動線」都規劃好。</p>
+                `
+            },
+            'step3': {
+                title: '第三步：定義每個區塊的「內容」',
+                content: `
+                    <p class="text-gray-700 leading-relaxed mb-4">當藍圖畫出來後，接下來要思考每個區塊裡面的具體內容。</p>
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">文字內容：</h4>
+                    <p class="text-gray-700 leading-relaxed">「這個標題要寫什麼？這段文章要寫什麼？」</p>
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">圖片內容：</h4>
+                    <p class="text-gray-700 leading-relaxed">「你希望在哪裡放照片？這張照片想呈現什麼？」</p>
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">互動元素：</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">「你的網頁需要讓別人點擊什麼東西嗎？」</p>
+                    <p class="text-gray-700 leading-relaxed">常見的互動元素有：</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                        <li>
+                            <strong class="text-gray-800">問答：</strong>
+                            <p class="text-sm mt-1">例如，一個「常見問題 (FAQ)」區塊，當使用者點擊問題時，答案會展開顯示。</p>
+                        </li>
+                        <li>
+                            <strong class="text-gray-800">小遊戲：</strong>
+                            <p class="text-sm mt-1">例如，一個簡單的測驗或記憶遊戲，增加使用者在網站上的停留時間與樂趣。</p>
+                        </li>
+                        <li>
+                            <strong class="text-gray-800">表單：</strong>
+                            <p class="text-sm mt-1">例如，聯絡表單、會員註冊表單，用於收集使用者的資訊。</p>
+                        </li>
+                        <li>
+                            <strong class="text-gray-800">問卷：</strong>
+                            <p class="text-sm mt-1">例如，市場調查問卷或滿意度調查，用於獲取使用者的意見與回饋。</p>
+                        </li>
+                    </ul>
+                `
+            },
+            'step4': {
+                title: '第四步：建立網頁的「連結關係」',
+                content: `
+                    <p class="text-gray-700 leading-relaxed mb-4">這一步是把所有頁面串聯起來，讓使用者可以在網頁中自由移動，就像在真實世界中走在不同房間一樣。</p>
+                    <p class="text-gray-700 leading-relaxed mb-4">一個連結（或稱超連結）可以將你帶到：</p>
+                    <ul class="list-disc list-inside space-y-4 text-gray-600">
+                        <li>
+                            <strong class="text-gray-800">同一個網頁內的不同區塊：</strong>
+                            <p class="text-sm mt-1">舉例來說，在一個很長的首頁上，點擊導覽列上的「服務項目」按鈕，頁面會自動捲動到頁面中介紹服務的區塊，而不會跳到新的頁面。</p>
+                        </li>
+                        <li>
+                            <strong class="text-gray-800">網站內的其他頁面：</strong>
+                            <p class="text-sm mt-1">舉例來說，從網站的首頁點擊導覽列上的「關於我們」，會載入一個全新的網頁來顯示公司介紹的內容。</p>
+                        </li>
+                        <li>
+                            <strong class="text-gray-800">外部的網站：</strong>
+                            <p class="text-sm mt-1">舉例來說，在你的個人作品集網站上，點擊一個按鈕，會開啟新分頁連到你的 <span class="font-bold">LinkedIn 檔案、Facebook 粉絲專頁、Instagram 帳號、YouTube 頻道</span>，或是你發布文章的<span class="font-bold">個人部落格</span>等。這類連結通常會引導使用者前往與你相關的其他網路平台。</p>
+                        </li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">這能幫助您理解超連結的作用，也就是網頁之間的橋樑。</p>
+                `
+            },
+            'step5': {
+                title: '結語與建議：動手做，別害怕改變！',
+                content: `
+                    <p class="text-gray-700 leading-relaxed mb-4">恭喜你完成網頁企劃的四個步驟！這份指南的目的不是要你一次到位，而是讓你從一個簡單的起點開始。</p>
+                    
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">開始動手，從簡單的開始</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">你不需要一開始就做出最完美的網站。可以先從一個只有首頁的網頁開始，慢慢地加入新的區塊，再新增第二個、第三個頁面。</p>
+                    
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">架構隨時都可以修改</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">在做的過程中，你會發現有些想法可能行不通，或者有更好的點子。這時候，不要害怕修改你的「地圖」！網頁最大的優點就是可以隨時調整，不用擔心推倒重來。即使是專業的設計師和開發者，也會在過程中不斷地迭代和優化。</p>
+                    
+                    <h4 class="font-bold text-lg text-gray-800 mt-6 mb-2">持續學習與成長</h4>
+                    <p class="text-gray-700 leading-relaxed mb-4">網頁設計和開發是一個不斷學習的過程。動手做的經驗，會比任何理論都更有價值。所以，放手去嘗試吧！</p>
+                    
+                    <p class="text-sm text-gray-500 mt-4">祝你創作順利，期待看到你的作品！</p>
+                `
+            }
+        };
+
+        // 渲染首頁卡片
+        function renderHome() {
+            contentContainer.innerHTML = `
+                <header class="text-center mb-12 w-full">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-4">從零開始的網頁企劃指南</h2>
+                    <p class="text-lg text-gray-600 mb-6">這是一份教學用的網頁企劃講義，希望能幫助你從頭開始規劃你的第一個網站！</p>
+                </header>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 w-full">
+                    <!-- 步驟一卡片 -->
+                    <a href="#" class="card block bg-white rounded-xl shadow-lg p-8 transform transition-transform hover:scale-105 hover:shadow-2xl" data-step="step1">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-2">第一步</h3> <!-- 更改卡片標題顏色為深琥珀色 -->
+                        <p class="text-xl font-semibold text-gray-800">決定網頁的「目的」</p>
+                        <p class="text-gray-500 mt-2">思考這個網站的核心目的為何？</p>
+                    </a>
+                    <!-- 步驟二卡片 -->
+                    <a href="#" class="card block bg-white rounded-xl shadow-lg p-8 transform transition-transform hover:scale-105 hover:shadow-2xl" data-step="step2">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-2">第二步</h3> <!-- 更改卡片標題顏色為深琥珀色 -->
+                        <p class="text-xl font-semibold text-gray-800">畫出網頁的「地圖」</p>
+                        <p class="text-gray-500 mt-2">用草圖方式構思頁面區塊與排版。</p>
+                    </a>
+                    <!-- 步驟三卡片 -->
+                    <a href="#" class="card block bg-white rounded-xl shadow-lg p-8 transform transition-transform hover:scale-105 hover:shadow-2xl" data-step="step3">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-2">第三步</h3> <!-- 更改卡片標題顏色為深琥珀色 -->
+                        <p class="text-xl font-semibold text-gray-800">定義每個區塊的「內容」</p>
+                        <p class="text-gray-500 mt-2">為每個區塊填入具體的文字、圖片和互動元素。</p>
+                    </a>
+                    <!-- 步驟四卡片 -->
+                    <a href="#" class="card block bg-white rounded-xl shadow-lg p-8 transform transition-transform hover:scale-105 hover:shadow-2xl" data-step="step4">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-2">第四步</h3> <!-- 更改卡片標題顏色為深琥珀色 -->
+                        <p class="text-xl font-semibold text-gray-800">建立網頁的「連結關係」</p>
+                        <p class="text-gray-500 mt-2">將所有頁面串聯起來，建立導覽。</p>
+                    </a>
+                    <!-- 步驟五卡片 - 新增的結語與建議 -->
+                    <a href="#" class="card block bg-white rounded-xl shadow-lg p-8 transform transition-transform hover:scale-105 hover:shadow-2xl" data-step="step5">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-2">結語與建議</h3> <!-- 更改卡片標題顏色為深琥珀色 -->
+                        <p class="text-xl font-semibold text-gray-800">動手做，別害怕改變！</p>
+                        <p class="text-gray-500 mt-2">鼓勵你從簡單開始，持續修改與學習。</p>
+                    </a>
+                </div>
+            `;
+        }
+
+        // 渲染步驟詳細內容
+        function renderStep(stepId) {
+            const stepData = steps[stepId];
+            if (!stepData) {
+                renderHome(); // 如果找不到，回到首頁
+                return;
+            }
+            contentContainer.innerHTML = `
+                <header class="text-center mb-12 w-full">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-4">${stepData.title}</h2>
+                </header>
+                <section class="bg-white rounded-xl shadow-lg p-8 w-full">
+                    ${stepData.content}
+                    <a href="#" class="btn mt-8" onclick="navigateTo('home')">回到首頁</a>
+                </section>
+            `;
+        }
+
+        // 導覽處理函式，避免頁面重載
+        function navigateTo(target, stepId = '') {
+            // 這個函式現在只負責切換內容，不再操作瀏覽器歷史紀錄，以避免安全錯誤。
+            if (target === 'home') {
+                renderHome();
+            } else if (target === 'step') {
+                renderStep(stepId);
+            }
+        }
+
+        // 監聽 DOMContentLoaded 事件，確保腳本在頁面載入後執行
+        document.addEventListener('DOMContentLoaded', () => {
+            // 處理點擊事件，使用事件委派
+            contentContainer.addEventListener('click', (e) => {
+                const card = e.target.closest('.card');
+                if (card) {
+                    e.preventDefault(); // 阻止 <a> 標籤的預設行為（重新載入頁面）
+                    const stepId = card.dataset.step;
+                    navigateTo('step', stepId);
+                }
+            });
+
+            // 頁面載入時永遠顯示首頁
+            renderHome();
+        });
+    </script>
+</body>
+</html>
